@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/budget-project.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="budget-project-page">
+    <div class="page-container">
+        <div class="page-header">
+            <div>
+                <p class="page-kicker">وحدة الإعداد والدراسة</p>
+                <h1>مشروع الميزانية</h1>
+            </div>
+            <a href="/dashboard" class="back-link">العودة للوحة الرئيسية</a>
+        </div>
+
+        <div class="nav-bar" role="tablist" aria-label="أقسام مشروع الميزانية">
+            <button class="nav-item active" type="button" data-view="new" aria-selected="true">
+                المشاريع الجديدة
+            </button>
+
+            <button class="nav-item" type="button" data-view="approved" aria-selected="false">
+                المشاريع المعتمدة
+            </button>
+
+            <button class="nav-item" type="button" data-view="maintenance" aria-selected="false">
+                الصيانة الجذرية
+            </button>
+
+            <button class="nav-item" type="button" data-view="summary" aria-selected="false">
+                إجمالي الميزانية
+            </button>
+        </div>
+
+        <div class="action-bar">
+            <button id="addProjectBtn" class="primary-btn" type="button">
+                + إضافة مشروع جديد
+            </button>
+            <span class="action-hint">يمكنك التنقل بين الأقسام واستعراض البيانات التجريبية.</span>
+        </div>
+
+        <div id="viewContainer" class="view-container" aria-live="polite"></div>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', path='js/budget-project.js') }}"></script>
+{% endblock %}

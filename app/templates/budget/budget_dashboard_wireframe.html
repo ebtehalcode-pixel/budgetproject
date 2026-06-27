@@ -1,0 +1,638 @@
+{# file: templates/budget/budget_dashboard_wireframe.html #}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الميزانية</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f9fbff;
+      --border: #dbe3ef;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f6cbd;
+      --primary-soft: #e8f1fb;
+      --success: #198754;
+      --warning: #fd7e14;
+      --danger: #dc3545;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --gap: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .topbar,
+    .card,
+    .main-tabs,
+    .workflow,
+    .category-tabs,
+    .stats,
+    .actions,
+    .table-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1.3fr 180px 1fr 120px 110px;
+      gap: var(--gap);
+      padding: 16px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field button {
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .field button {
+      cursor: pointer;
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    .field button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .main-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .workflow {
+      padding: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .workflow.visible {
+      display: block;
+    }
+
+    .workflow-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .workflow-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .workflow-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .action-btn.warn {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #9a3412;
+    }
+
+    .action-btn.success {
+      background: #ecfdf3;
+      border-color: #b7ebc6;
+      color: #166534;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+      min-height: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .step.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .step.done {
+      border-color: #b7ebc6;
+      background: #ecfdf3;
+    }
+
+    .step .step-index {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .step .step-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .step .step-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .category-btn.active {
+      background: #eef6ff;
+      border-color: #b9d6f2;
+      color: var(--primary);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .table-shell {
+      padding: 14px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1200px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f3f7fc;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.current {
+      background: #eef6ff;
+      color: var(--primary);
+    }
+
+    .badge.success {
+      background: #ecfdf3;
+      color: #166534;
+    }
+
+    .badge.warning {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .badge.archive {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    @media (max-width: 1100px) {
+      .topbar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps,
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar,
+      .steps,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .main-tabs,
+      .category-tabs,
+      .actions,
+      .workflow-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="field">
+        <label for="company">الشركة</label>
+        <select id="company" name="company">
+          <option>شركة الفرع - 01</option>
+          <option>شركة الفرع - 02</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fiscal-year">السنة المالية</label>
+        <select id="fiscal-year" name="fiscal_year">
+          <option selected>2026 / 2027</option>
+          <option>2027 / 2028</option>
+          <option>2025 / 2026</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search">البحث</label>
+        <input id="search" name="search" type="text" placeholder="ابحث برقم المشروع أو الاسم..." />
+      </div>
+
+      <div class="field">
+        <label for="lang">اللغة</label>
+        <select id="lang" name="lang">
+          <option selected>العربية</option>
+          <option>English</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>&nbsp;</label>
+        <button type="button">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <nav class="main-tabs" aria-label="التبويبات الرئيسية">
+      <button type="button" class="tab-btn active" data-main-tab="approved">الميزانية المعتمدة</button>
+      <button type="button" class="tab-btn" data-main-tab="proposal">مشروع الميزانية</button>
+      <button type="button" class="tab-btn" data-main-tab="comparison">المقارنة</button>
+      <button type="button" class="tab-btn" data-main-tab="archive">الأرشيف</button>
+    </nav>
+
+    <section id="workflow" class="workflow" aria-label="مراحل مشروع الميزانية">
+      <div class="workflow-header">
+        <div class="workflow-title">مراحل مشروع الميزانية</div>
+        <div class="workflow-actions">
+          <button type="button" class="action-btn">حفظ كمسودة</button>
+          <button type="button" class="action-btn primary">إرسال للشركة الأم</button>
+          <button type="button" class="action-btn">تأكيد الاستلام</button>
+          <button type="button" class="action-btn warn">بدء الدراسة</button>
+          <button type="button" class="action-btn success">اعتماد وأرشفة</button>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step active">
+          <div class="step-index">المرحلة 1</div>
+          <div class="step-name">مسودة</div>
+          <div class="step-note">تعديل كامل مسموح</div>
+        </div>
+
+        <div class="step">
+          <div class="step-index">المرحلة 2</div>
+          <div class="step-name">مرسلة للشركة الأم</div>
+          <div class="step-note">يمنع تعديل الأصل</div>
+        </div>
+
+        <div class="step">
+          <div class="step-index">المرحلة 3</div>
+          <div class="step-name">مستلمة</div>
+          <div class="step-note">تأكيد الاستلام</div>
+        </div>
+
+        <div class="step">
+          <div class="step-index">المرحلة 4</div>
+          <div class="step-name">قيد الدراسة</div>
+          <div class="step-note">حقول دراسة مستقلة</div>
+        </div>
+
+        <div class="step">
+          <div class="step-index">المرحلة 5</div>
+          <div class="step-name">معتمدة / مؤرشفة</div>
+          <div class="step-note">تنقل للتنفيذ والأرشيف</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="category-tabs" aria-label="تصنيفات المشاريع">
+      <button type="button" class="category-btn active">المشاريع الجديدة</button>
+      <button type="button" class="category-btn">المشاريع المعتمدة</button>
+      <button type="button" class="category-btn">الصيانة الجذرية</button>
+    </nav>
+
+    <main class="content-grid">
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-title">إجمالي البنود</div>
+          <div class="stat-value">128</div>
+          <div class="stat-sub">للسنة المالية الحالية</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-title">إجمالي المبلغ</div>
+          <div class="stat-value">24,500,000</div>
+          <div class="stat-sub">قيمة تقديرية</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-title">قيد الدراسة</div>
+          <div class="stat-value">31</div>
+          <div class="stat-sub">ضمن مشروع الميزانية</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-title">المشاريع المعتمدة</div>
+          <div class="stat-value">79</div>
+          <div class="stat-sub">ضمن التنفيذ الحالي</div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <div class="section-title">قائمة المشاريع</div>
+
+        <div class="actions-group">
+          <button type="button" class="action-btn primary">إضافة مشروع</button>
+          <button type="button" class="action-btn">تصدير</button>
+          <button type="button" class="action-btn">طباعة</button>
+          <button type="button" class="action-btn">تحديث</button>
+        </div>
+      </section>
+
+      <section class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>رقم المشروع</th>
+              <th>اسم المشروع</th>
+              <th>الحالة</th>
+              <th>المبلغ المقترح</th>
+              <th>المبلغ بعد الدراسة</th>
+              <th>قرار الدراسة</th>
+              <th>سبب التعديل</th>
+              <th>ملاحظات الدراسة</th>
+              <th>السنة المالية</th>
+              <th>الإجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>PRJ-1001</td>
+              <td>إنشاء مبنى إداري</td>
+              <td><span class="badge current">معتمد حالي</span></td>
+              <td>2,500,000</td>
+              <td>2,300,000</td>
+              <td>تعديل</td>
+              <td>ترشيد التكلفة</td>
+              <td>تم تخفيض بعض البنود</td>
+              <td>2026 / 2027</td>
+              <td><button type="button" class="action-btn">عرض</button></td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>PRJ-1002</td>
+              <td>تطوير شبكة المياه</td>
+              <td><span class="badge warning">قيد الدراسة</span></td>
+              <td>1,200,000</td>
+              <td>1,150,000</td>
+              <td>موافقة مشروطة</td>
+              <td>تعديل نطاق التنفيذ</td>
+              <td>بانتظار اعتماد نهائي</td>
+              <td>2027 / 2028</td>
+              <td><button type="button" class="action-btn">عرض</button></td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>PRJ-1003</td>
+              <td>صيانة جذرية لمحطة الضخ</td>
+              <td><span class="badge success">مرسلة</span></td>
+              <td>900,000</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>تم إرسال المشروع</td>
+              <td>2027 / 2028</td>
+              <td><button type="button" class="action-btn">عرض</button></td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td>PRJ-1004</td>
+              <td>مشروع مؤرشف سابق</td>
+              <td><span class="badge archive">مؤرشف</span></td>
+              <td>3,100,000</td>
+              <td>3,000,000</td>
+              <td>اعتماد</td>
+              <td>—</td>
+              <td>تم إغلاق السنة المالية</td>
+              <td>2025 / 2026</td>
+              <td><button type="button" class="action-btn">عرض</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const mainTabs = document.querySelectorAll(".tab-btn");
+    const workflow = document.getElementById("workflow");
+
+    function setMainTab(tabName) {
+      mainTabs.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mainTab === tabName);
+      });
+
+      workflow.classList.toggle("visible", tabName === "proposal");
+    }
+
+    mainTabs.forEach((btn) => {
+      btn.addEventListener("click", () => setMainTab(btn.dataset.mainTab));
+    });
+
+    setMainTab("approved");
+  </script>
+</body>
+</html>

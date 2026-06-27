@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/login.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="login-page">
+    <section class="login-card">
+        <div class="login-topbar">
+            <button class="lang-switch active" type="button" data-lang="ar">العربية</button>
+            <button class="lang-switch" type="button" data-lang="en">English</button>
+        </div>
+
+        <div class="hero-block">
+            <h1 class="hero-title" data-key="title">ميزانية المشاريع الإنشائية والصيانة</h1>
+            <p class="hero-subtitle" data-key="login_subtitle">تسجيل الدخول إلى النظام</p>
+        </div>
+
+        <form class="login-form" action="/login" method="post">
+            <div class="field-group">
+                <label for="username" data-key="username">اسم المستخدم</label>
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="أدخل اسم المستخدم"
+                    data-key-placeholder="username_placeholder"
+                    autocomplete="username"
+                    required
+                />
+            </div>
+
+            <div class="field-group">
+                <label for="password" data-key="password">كلمة المرور</label>
+                <div class="password-field">
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="أدخل كلمة المرور"
+                        data-key-placeholder="password_placeholder"
+                        autocomplete="current-password"
+                        required
+                    />
+                    <button
+                        id="togglePassword"
+                        class="password-toggle"
+                        type="button"
+                        aria-label="إظهار كلمة المرور"
+                    >👁</button>
+                </div>
+            </div>
+
+            <button class="primary-button login-submit" type="submit" data-key="login_btn">دخول</button>
+        </form>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', path='js/login.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="dashboard-page dashboard-hub-page">
+  <header class="dashboard-header dashboard-hub-header">
+    <div class="header-topline">
+      <div class="header-left-actions">
+        <button class="topbar-btn active" type="button" data-lang="ar">العربية</button>
+        <button class="topbar-btn" type="button" data-lang="en">English</button>
+        <a href="/" class="topbar-btn topbar-btn-exit">خروج</a>
+      </div>
+
+      <h1 class="dashboard-title" data-key="title">ميزانية المشاريع الإنشائية والصيانة</h1>
+    </div>
+
+    <div class="top-bar" aria-label="بيانات الصفحة">
+      <div class="field">
+        <span class="label" data-key="entity_label">اسم الجهة</span>
+        <select id="entitySelector" class="select"></select>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <span class="label" data-key="year_label">السنة المالية</span>
+        <select id="yearSelector" class="select"></select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hub-intro-strip" aria-label="الوحدات الرئيسية">
+    <div class="hub-intro-text-wrap">
+      <h2 class="hub-intro-title" data-key="work_paths">مسارات العمل</h2>
+    </div>
+  </section>
+
+  <section class="hub-grid" aria-label="الوحدات الرئيسية">
+    <a href="/dashboard/proposal" class="hub-card">
+      <div class="hub-card-body">
+        <h3 class="hub-card-title" data-key="proposal">مشروع الميزانية</h3>
+        <p class="hub-card-text">
+          إعداد المشروع وتسليمه، ثم الدراسة والاعتماد.
+        </p>
+      </div>
+
+      <div class="hub-card-footer">
+        <span class="hub-card-link">دخول الوحدة</span>
+      </div>
+    </a>
+
+    <a href="/dashboard/approved" class="hub-card hub-card-featured">
+      <div class="hub-card-body">
+        <h3 class="hub-card-title" data-key="approved">الميزانية المعتمدة</h3>
+        <p class="hub-card-text">
+          تنفيذ الميزانية وفق التصنيفات المعتمدة.
+        </p>
+      </div>
+
+      <div class="hub-card-footer">
+        <span class="hub-card-link">دخول الوحدة</span>
+      </div>
+    </a>
+
+    <a href="/dashboard/reports" class="hub-card">
+      <div class="hub-card-body">
+        <h3 class="hub-card-title" data-key="reports">التقارير والمقارنة</h3>
+        <p class="hub-card-text">
+          مقارنة الميزانيات وتحليل الفروقات بين السنوات.
+        </p>
+      </div>
+
+      <div class="hub-card-footer">
+        <span class="hub-card-link">دخول الوحدة</span>
+      </div>
+    </a>
+
+    <a href="/dashboard/archive" class="hub-card">
+      <div class="hub-card-body">
+        <h3 class="hub-card-title" data-key="archive">الأرشيف</h3>
+        <p class="hub-card-text">
+          استعراض الميزانيات السابقة والمشاريع المؤرشفة.
+        </p>
+      </div>
+
+      <div class="hub-card-footer">
+        <span class="hub-card-link">دخول الوحدة</span>
+      </div>
+    </a>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="260" viewBox="0 0 700 260" fill="none" role="img" aria-label="Construction watermark">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="700" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67D6FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#9B82FF" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground line -->
+  <path d="M70 220H640" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Crane mast and arm -->
+  <rect x="300" y="62" width="12" height="148" rx="4" fill="url(#g)"/>
+  <rect x="232" y="60" width="192" height="10" rx="4" fill="url(#g)"/>
+  <rect x="387" y="70" width="3" height="58" fill="url(#g)"/>
+  <rect x="376" y="128" width="24" height="10" rx="4" fill="url(#g)"/>
+
+  <!-- Building block -->
+  <rect x="430" y="90" width="170" height="130" rx="8" fill="url(#g)"/>
+
+  <!-- Windows -->
+  <g fill="#BDE5FF" fill-opacity="0.22">
+    <rect x="448" y="108" width="16" height="12" rx="2"/>
+    <rect x="478" y="108" width="16" height="12" rx="2"/>
+    <rect x="508" y="108" width="16" height="12" rx="2"/>
+    <rect x="538" y="108" width="16" height="12" rx="2"/>
+    <rect x="568" y="108" width="16" height="12" rx="2"/>
+
+    <rect x="448" y="132" width="16" height="12" rx="2"/>
+    <rect x="478" y="132" width="16" height="12" rx="2"/>
+    <rect x="508" y="132" width="16" height="12" rx="2"/>
+    <rect x="538" y="132" width="16" height="12" rx="2"/>
+    <rect x="568" y="132" width="16" height="12" rx="2"/>
+
+    <rect x="448" y="156" width="16" height="12" rx="2"/>
+    <rect x="478" y="156" width="16" height="12" rx="2"/>
+    <rect x="508" y="156" width="16" height="12" rx="2"/>
+    <rect x="538" y="156" width="16" height="12" rx="2"/>
+    <rect x="568" y="156" width="16" height="12" rx="2"/>
+  </g>
+
+  <!-- Blueprint marks -->
+  <g stroke="#8CCFFF" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round">
+    <path d="M108 170h80"/>
+    <path d="M108 186h56"/>
+    <path d="M108 202h94"/>
+  </g>
+</svg>

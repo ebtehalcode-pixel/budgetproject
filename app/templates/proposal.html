@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="dashboard-page">
+    <section class="proposal-container stat-card" aria-label="معلومات مشروع الميزانية">
+        <h2 class="page-title dashboard-title">مشروع الميزانية</h2>
+
+        <div class="hub-grid" style="margin-top: 1.5rem;">
+            <article class="hub-card hub-card-featured">
+                <div class="hub-card-body">
+                    <h3 class="hub-card-title">معلومات أساسية</h3>
+                    <p class="hub-card-text">اسم المشروع، الجهة، السنة المالية، وحالة التجهيز الأولي.</p>
+                </div>
+            </article>
+
+            <article class="hub-card">
+                <div class="hub-card-body">
+                    <h3 class="hub-card-title">بنود التقدير</h3>
+                    <p class="hub-card-text">تحديد المبالغ التقديرية للمشاريع التشغيلية والإنشائية والصيانة.</p>
+                </div>
+            </article>
+
+            <article class="hub-card">
+                <div class="hub-card-body">
+                    <h3 class="hub-card-title">المراجعة والاعتماد</h3>
+                    <p class="hub-card-text">متابعة الملاحظات، اعتماد النسخة النهائية، ثم رفعها للجهة المختصة.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="top-bar" style="margin-top: 1.5rem;">
+            <a href="/dashboard" class="topbar-btn">العودة إلى اللوحة الرئيسية</a>
+        </div>
+    </section>
+</main>
+{% endblock %}
